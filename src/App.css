@@ -1,0 +1,334 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Strategy: dark background makes the accent colors feel luminous.
+   Playfair Display for headings — elegant, literary, befitting these subjects.
+   Inter for body — readable at length, academic in feel.
+   The color shift on the left border of the profile is the only thing that
+   visually changes between women — subtle, purposeful.
+───────────────────────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&family=Noto+Nastaliq+Urdu&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #080810;
+  color: #E8E0D4;
+  min-height: 100vh;
+}
+
+/* ── App shell ── */
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ── Site header ── */
+.site-header {
+  text-align: center;
+  padding: 72px 0 56px;
+  border-bottom: 1px solid #1E1E2E;
+  margin-bottom: 0;
+}
+
+.site-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #666;
+  margin-bottom: 16px;
+}
+
+.site-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  font-weight: 900;
+  color: #F5EDD4;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.site-subtitle {
+  font-size: 1rem;
+  color: #888;
+  font-weight: 300;
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ── Tab navigation ── */
+.tab-nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid #1E1E2E;
+  margin-bottom: 0;
+}
+
+.tab-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 24px 12px 20px;
+  background: none;
+  border: none;
+  border-right: 1px solid #1E1E2E;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tab-btn:last-child { border-right: none; }
+.tab-btn:hover { background: #0F0F1A; }
+
+.tab-category {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #555;
+  transition: color 0.2s;
+}
+
+.tab-btn.active .tab-category {
+  color: var(--tab-color, #fff);
+}
+
+.tab-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #888;
+  transition: color 0.2s;
+}
+
+.tab-btn.active .tab-name { color: #F5EDD4; }
+
+.tab-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+}
+
+/* ── Profile — the main event ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.profile {
+  animation: fadeIn 0.45s ease forwards;
+  border-left: 3px solid var(--accent);
+  padding: 56px 48px;
+  background: linear-gradient(135deg, #0C0C18 0%, #080810 100%);
+  min-height: 60vh;
+}
+
+/* ── Profile top: photo + header side by side ── */
+.profile-top {
+  margin-bottom: 48px;
+}
+
+.profile-top.has-photo {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 48px;
+  align-items: start;
+}
+
+/* ── Photo treatment ── */
+.photo-wrap {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  /* Subtle shadow in the woman's accent color */
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+  flex-shrink: 0;
+}
+
+.photo-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+}
+
+
+/* ── Profile header ── */
+.profile-header { margin-bottom: 48px; }
+
+.profile-meta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 12px;
+}
+
+.profile-category {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.profile-years {
+  font-size: 0.8rem;
+  color: #555;
+  font-weight: 400;
+}
+
+.profile-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  color: #F5EDD4;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.profile-urdu {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 1.4rem;
+  color: #666;
+  direction: rtl;
+  margin-bottom: 10px;
+  line-height: 2;
+}
+
+.profile-tagline {
+  font-size: 0.85rem;
+  color: #666;
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: 0.05em;
+}
+
+/* ── Quote — the emotional center ── */
+.profile-quote {
+  background: #0A0A16;
+  border-left: 4px solid var(--accent);
+  padding: 36px 40px;
+  margin: 0 0 56px;
+  border-radius: 0 12px 12px 0;
+}
+
+.profile-quote p {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+  font-style: italic;
+  color: #F0E8D8;
+  line-height: 1.75;
+  margin-bottom: 16px;
+  white-space: pre-line;
+}
+
+.profile-quote cite {
+  font-size: 0.8rem;
+  color: #555;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+/* ── Inline quote (when photo is present, quote sits in header panel) ── */
+.inline-quote {
+  margin-top: 28px;
+  padding: 24px 28px;
+}
+
+.inline-quote p {
+  font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+}
+
+/* ── Body: two-column layout ── */
+.profile-body {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 56px;
+  align-items: start;
+}
+
+.section-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+}
+
+/* ── Story ── */
+.story-para {
+  font-size: 0.97rem;
+  line-height: 1.9;
+  color: #AAA;
+  margin-bottom: 22px;
+  font-weight: 300;
+}
+
+.story-para:last-child { margin-bottom: 0; }
+
+/* ── Legacy sidebar ── */
+.profile-legacy {
+  background: #0C0C1A;
+  border: 1px solid #1A1A2E;
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.legacy-list { list-style: none; }
+
+.legacy-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 0;
+  border-bottom: 1px solid #14142A;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #999;
+}
+
+.legacy-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+.legacy-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+/* ── Footer ── */
+.site-footer {
+  margin-top: 80px;
+  padding-top: 32px;
+  border-top: 1px solid #1A1A2E;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #444;
+  letter-spacing: 0.05em;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .profile { padding: 36px 24px; }
+  .profile-top.has-photo { grid-template-columns: 1fr; }
+  .photo-wrap { max-width: 280px; }
+  .profile-body { grid-template-columns: 1fr; gap: 36px; }
+  .profile-quote { padding: 24px; }
+  .tab-name { font-size: 0.85rem; }
+}
+
+@media (max-width: 500px) {
+  .tab-btn { padding: 16px 6px 14px; }
+  .tab-category { display: none; }
+}
